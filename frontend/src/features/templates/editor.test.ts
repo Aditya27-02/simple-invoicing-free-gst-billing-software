@@ -118,7 +118,7 @@ describe('sharing', () => {
   it('imports our JSON export', () => {
     const text = JSON.stringify({ format: 'simple-invoicing-template', version: 1, name: 'X', document_types: ['quotation'], html: '<p/>' });
     const result = parseImportFile('x.template.json', text);
-    expect('file' in result && result.file.name).toBe('X');
+    expect(result).toEqual({ file: JSON.parse(text) });
   });
 
   it('refuses JSON that is not a template', () => {
@@ -129,7 +129,9 @@ describe('sharing', () => {
 
   it('imports a bare HTML file, lifting its <style> into the CSS', () => {
     const result = parseImportFile('shop.html', '<style>h1{color:red}</style><h1>{{ company.name }}</h1>');
-    expect('file' in result && result.file).toMatchObject({ name: 'shop', html: '<h1>{{ company.name }}</h1>', css: 'h1{color:red}' });
+    expect(result).toMatchObject({
+      draft: { name: 'shop', document_types: [], html: '<h1>{{ company.name }}</h1>', css: 'h1{color:red}' },
+    });
   });
 });
 

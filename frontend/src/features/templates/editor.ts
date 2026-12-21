@@ -209,7 +209,7 @@ export function exportFileName(name: string): string {
  * Read a file someone shared: our JSON export, or a bare .html document (its <style>
  * blocks become the CSS). Returns an error message instead of throwing.
  */
-export function parseImportFile(fileName: string, text: string): { file: TemplateExportFile } | { error: string } {
+export function parseImportFile(fileName: string, text: string): { file: TemplateExportFile } | { draft: TemplateInput } | { error: string } {
   const trimmed = text.trim();
   if (!trimmed) return { error: 'The file is empty.' };
   if (fileName.toLowerCase().endsWith('.json') || trimmed.startsWith('{')) {
@@ -233,11 +233,12 @@ export function parseImportFile(fileName: string, text: string): { file: Templat
   });
   const base = fileName.replace(/\.[^.]+$/, '') || 'Imported template';
   return {
-    file: {
-      format: 'simple-invoicing-template',
-      version: 1,
+    draft: {
+      description: null,
+      default_for: [],
+      custom_fields: {},
       name: base.slice(0, 100),
-      document_types: ['tax_invoice'],
+      document_types: [],
       paper: 'a4',
       html: html.trim(),
       css: styles.join('\n\n'),
