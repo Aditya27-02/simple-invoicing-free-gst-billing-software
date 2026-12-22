@@ -473,7 +473,7 @@ function TemplateEditor({
               <fieldset className="field field--full" style={{ border: 0, padding: 0, margin: 0 }}>
                 <legend style={{ fontWeight: 600, marginBottom: 6 }}>Used for</legend>
                 {initial.importedFrom && (
-                  <p className="field-hint">Imported from {initial.importedFrom}. Tick what this design is for, then Save.</p>
+                  <p className="field-hint">Imported from {initial.importedFrom}.{input.document_types.length === 0 && ' Tick what this design is for, then Save.'}</p>
                 )}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 6 }}>
                   {types.map((type) => {

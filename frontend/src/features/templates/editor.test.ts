@@ -129,8 +129,17 @@ describe('sharing', () => {
 
   it('imports a bare HTML file, lifting its <style> into the CSS', () => {
     const result = parseImportFile('shop.html', '<style>h1{color:red}</style><h1>{{ company.name }}</h1>');
-    expect(result).toMatchObject({
-      draft: { name: 'shop', document_types: [], html: '<h1>{{ company.name }}</h1>', css: 'h1{color:red}' },
+    expect(result).toEqual({
+      draft: {
+        name: 'shop',
+        description: null,
+        document_types: [],
+        default_for: [],
+        custom_fields: {},
+        paper: 'a4',
+        html: '<h1>{{ company.name }}</h1>',
+        css: 'h1{color:red}',
+      },
     });
   });
 });
